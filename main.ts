@@ -16,8 +16,10 @@ function dedupe(input) {
   lines: for (let end = n - 1; end >= 0;) {
     const lf = end;
     let h = 0;
-    while (--end >= 0 && input[end] !== 10) {
-      h = (Math.imul(h, 131) + input[end]) | 0;
+    while (--end >= 0) {
+      const byte = input[end];
+      if (byte === 10) break;
+      h = (Math.imul(h, 131) + byte) | 0;
     }
     const start = end + 1;
     const len = lf - start;
